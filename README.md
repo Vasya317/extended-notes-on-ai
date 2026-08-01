@@ -14,7 +14,7 @@
 
 </div>
 
-![Extended Notes on AI, English v1.0 and Russian v6](assets/extended-notes-on-ai-social.png)
+![Extended Notes on AI](assets/extended-notes-on-ai-social.png)
 
 ## Read or download
 
