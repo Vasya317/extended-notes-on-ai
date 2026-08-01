@@ -18,8 +18,8 @@
 
 | Edition | Read in the repository | Download the release PDF | Pages |
 |---|---|---|---:|
-| **English v1.0 · primary** | [Markdown](extended_notes_on_ai_en_v1.0.md) | [PDF](output/pdf/extended_notes_on_ai_en_v1.0.pdf?raw=1) | 268 |
-| **Russian v6 · second** | [Markdown](extended_notes_on_ai_ru_v6.md) | [PDF](output/pdf/extended_notes_on_ai_ru_v6.pdf?raw=1) | 284 |
+| **English v1.0 · primary** | [Markdown](extended_notes_on_ai_en_v1.0.md) | [PDF](https://raw.githubusercontent.com/Vasya317/extended-notes-on-ai/main/output/pdf/extended_notes_on_ai_en_v1.0.pdf) | 268 |
+| **Russian v6 · second** | [Markdown](extended_notes_on_ai_ru_v6.md) | [PDF](https://raw.githubusercontent.com/Vasya317/extended-notes-on-ai/main/output/pdf/extended_notes_on_ai_ru_v6.pdf) | 284 |
 
 The English edition is presented first throughout the public release. Both editions share the same 60-section architecture, source registry, glossary system, and four-level term-card numbering.
 
