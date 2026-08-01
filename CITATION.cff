@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+message: "If you use these notes, please cite the edition you consulted."
+title: "Extended Notes on AI"
+type: book
+authors:
+  - family-names: "Stodolsky"
+    given-names: "Vasily"
+version: "1.0"
+date-released: 2026-08-01
+repository-code: "https://github.com/Vasya317/extended-notes-on-ai"
+url: "https://github.com/Vasya317/extended-notes-on-ai"
+abstract: >-
+  A bilingual, source-backed technical guide to neural networks,
+  Transformer architecture, inference, training, retrieval-augmented
+  generation, agents, model serving, safety, evaluation, and reference
+  architectures.
+preferred-citation:
+  type: book
+  title: "Extended Notes on AI"
+  authors:
+    - family-names: "Stodolsky"
+      given-names: "Vasily"
+  version: "English edition v1.0"
+  year: 2026
+  url: "https://github.com/Vasya317/extended-notes-on-ai"

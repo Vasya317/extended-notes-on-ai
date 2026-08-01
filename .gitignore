@@ -1,0 +1,27 @@
+# Public release allowlist
+*
+!/.gitignore
+!/README.md
+!/CHANGES.md
+!/LICENSE.md
+!/CITATION.cff
+!/CONTRIBUTING.md
+!/requirements.txt
+!/extended_notes_on_ai_en_v1.0.md
+!/extended_notes_on_ai_ru_v6.md
+!/output/
+!/output/pdf/
+!/output/pdf/extended_notes_on_ai_en_v1.0.pdf
+!/output/pdf/extended_notes_on_ai_ru_v6.pdf
+!/scripts/
+!/scripts/build_pdfs.py
+!/scripts/verify_release.py
+!/.github/
+!/.github/workflows/
+!/.github/workflows/verify.yml
+!/docs/
+!/docs/AI-METHODOLOGY.md
+!/docs/VALIDATION.md
+!/assets/
+!/assets/README.md
+!/assets/extended-notes-on-ai-social.png
