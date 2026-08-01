@@ -11,7 +11,7 @@ The repository publishes the English edition first and the Russian edition secon
 - Published Russian edition v6 as the second edition and semantic source.
 - Added explicit author, responsible-editor, version, market-snapshot, AI-assistance, and disclaimer metadata.
 - Added stable language-and-version filenames for Markdown and PDF artifacts.
-- Added an English-only social launch asset synchronized with both edition labels.
+- Added a title-only editorial launch image for the repository and social posts.
 
 ### Discoverability and structure
 
