@@ -1,0 +1,184 @@
+{
+  "schema_version": 1,
+  "assessment_id": "extended-notes-on-ai-en-v1.0",
+  "artifact_sha256": "a9fdbc80fadac3c826966d35595cd41a9b4216864c0de2606823ea1f6f284759",
+  "generated_at_utc": "2026-08-02T15:55:32.880604Z",
+  "weights_sha256": "4614e4d3ed2353b48d4b4c0b117d20079c112566918edb25cc1dfe18a6e22b5d",
+  "model_order": [
+    "gemini-3.6-flash",
+    "claude-fable-5",
+    "qwen-3.8-max-preview-web",
+    "gpt-5.6-sol"
+  ],
+  "candidate_order": [
+    "gemini-3.6-flash",
+    "claude-fable-5",
+    "deepseek-v4-pro-web",
+    "qwen-3.8-max-preview-web",
+    "gpt-5.6-sol"
+  ],
+  "weights": {
+    "gemini-3.6-flash": 0.985643,
+    "qwen-3.8-max-preview-web": 1.002735,
+    "deepseek-v4-pro-web": 1.002735,
+    "claude-fable-5": 0.989061,
+    "gpt-5.6-sol": 1.019826
+  },
+  "effective_weights": {
+    "gemini-3.6-flash": 0.246579349,
+    "qwen-3.8-max-preview-web": 0.250855272,
+    "deepseek-v4-pro-web": 0.0,
+    "claude-fable-5": 0.247434433,
+    "gpt-5.6-sol": 0.255130946
+  },
+  "exclusions": {
+    "deepseek-v4-pro-web": {
+      "status": "excluded_technical_failure",
+      "reason": "The official DeepSeek Web surface rejected the complete frozen packet as 78% over its accepted limit and generated no assessment response.",
+      "evidence": "evaluations/en-v1.0/runs/deepseek-v4-pro-web/document/failure.json"
+    }
+  },
+  "criteria": {
+    "technical_accuracy": {
+      "label": "Technical accuracy",
+      "criterion_weight": 20,
+      "scores": {
+        "gemini-3.6-flash": 10,
+        "qwen-3.8-max-preview-web": 9,
+        "claude-fable-5": 9,
+        "gpt-5.6-sol": 8
+      },
+      "weighted_consensus": 8.99,
+      "median": 9.0,
+      "minimum": 8,
+      "maximum": 10
+    },
+    "coverage": {
+      "label": "Coverage",
+      "criterion_weight": 12,
+      "scores": {
+        "gemini-3.6-flash": 10,
+        "qwen-3.8-max-preview-web": 9,
+        "claude-fable-5": 9,
+        "gpt-5.6-sol": 8
+      },
+      "weighted_consensus": 8.99,
+      "median": 9.0,
+      "minimum": 8,
+      "maximum": 10
+    },
+    "clarity_for_nonspecialists": {
+      "label": "Clarity for non-specialists",
+      "criterion_weight": 12,
+      "scores": {
+        "gemini-3.6-flash": 10,
+        "qwen-3.8-max-preview-web": 8,
+        "claude-fable-5": 9,
+        "gpt-5.6-sol": 8
+      },
+      "weighted_consensus": 8.74,
+      "median": 8.5,
+      "minimum": 8,
+      "maximum": 10
+    },
+    "technical_depth": {
+      "label": "Technical depth",
+      "criterion_weight": 10,
+      "scores": {
+        "gemini-3.6-flash": 10,
+        "qwen-3.8-max-preview-web": 9,
+        "claude-fable-5": 9,
+        "gpt-5.6-sol": 8
+      },
+      "weighted_consensus": 8.99,
+      "median": 9.0,
+      "minimum": 8,
+      "maximum": 10
+    },
+    "structure_and_navigation": {
+      "label": "Structure and navigation",
+      "criterion_weight": 8,
+      "scores": {
+        "gemini-3.6-flash": 10,
+        "qwen-3.8-max-preview-web": 9,
+        "claude-fable-5": 8,
+        "gpt-5.6-sol": 7
+      },
+      "weighted_consensus": 8.49,
+      "median": 8.5,
+      "minimum": 7,
+      "maximum": 10
+    },
+    "terminology_precision": {
+      "label": "Terminology precision",
+      "criterion_weight": 10,
+      "scores": {
+        "gemini-3.6-flash": 10,
+        "qwen-3.8-max-preview-web": 9,
+        "claude-fable-5": 9,
+        "gpt-5.6-sol": 8
+      },
+      "weighted_consensus": 8.99,
+      "median": 9.0,
+      "minimum": 8,
+      "maximum": 10
+    },
+    "source_traceability": {
+      "label": "Source traceability",
+      "criterion_weight": 12,
+      "scores": {
+        "gemini-3.6-flash": 10,
+        "qwen-3.8-max-preview-web": 9,
+        "claude-fable-5": 9,
+        "gpt-5.6-sol": 7
+      },
+      "weighted_consensus": 8.74,
+      "median": 9.0,
+      "minimum": 7,
+      "maximum": 10
+    },
+    "practical_usefulness": {
+      "label": "Practical usefulness",
+      "criterion_weight": 6,
+      "scores": {
+        "gemini-3.6-flash": 10,
+        "qwen-3.8-max-preview-web": 9,
+        "claude-fable-5": 9,
+        "gpt-5.6-sol": 8
+      },
+      "weighted_consensus": 8.99,
+      "median": 9.0,
+      "minimum": 8,
+      "maximum": 10
+    },
+    "caveats_and_limitations": {
+      "label": "Caveats and limitations",
+      "criterion_weight": 5,
+      "scores": {
+        "gemini-3.6-flash": 10,
+        "qwen-3.8-max-preview-web": 10,
+        "claude-fable-5": 10,
+        "gpt-5.6-sol": 9
+      },
+      "weighted_consensus": 9.74,
+      "median": 10.0,
+      "minimum": 9,
+      "maximum": 10
+    },
+    "english_quality": {
+      "label": "English quality",
+      "criterion_weight": 5,
+      "scores": {
+        "gemini-3.6-flash": 10,
+        "qwen-3.8-max-preview-web": 9,
+        "claude-fable-5": 9,
+        "gpt-5.6-sol": 8
+      },
+      "weighted_consensus": 8.99,
+      "median": 9.0,
+      "minimum": 8,
+      "maximum": 10
+    }
+  },
+  "overall_weighted_consensus": 8.93
+}

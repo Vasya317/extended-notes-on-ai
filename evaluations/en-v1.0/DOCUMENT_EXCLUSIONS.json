@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "assessment_id": "extended-notes-on-ai-en-v1.0",
+  "exclusions": {
+    "deepseek-v4-pro-web": {
+      "status": "excluded_technical_failure",
+      "reason": "The official DeepSeek Web surface rejected the complete frozen packet as 78% over its accepted limit and generated no assessment response.",
+      "evidence": "evaluations/en-v1.0/runs/deepseek-v4-pro-web/document/failure.json"
+    }
+  }
+}

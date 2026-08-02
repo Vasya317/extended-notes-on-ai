@@ -1,0 +1,99 @@
+{
+  "schema_version": 1,
+  "calibration_id": "extended-notes-ai-calibration-v1",
+  "frozen_at_utc": "2026-08-02T14:10:19.262405Z",
+  "ground_truth_sha256": "f53e67aa7a2d620b498c369ae7ed6ee8068b2dd60f3796b71e7cc76163217454",
+  "formula": {
+    "recall": 0.4,
+    "specificity": 0.25,
+    "grounding": 0.2,
+    "schema_compliance": 0.15,
+    "clip": [
+      0.75,
+      1.25
+    ],
+    "vendor_cap": 0.35
+  },
+  "models": {
+    "gemini-3.6-flash": {
+      "provider": "google",
+      "result_path": "C:\\ai\\Extended notes on AI\\evaluations\\en-v1.0\\runs\\gemini-3.6-flash\\calibration\\normalized.json",
+      "result_sha256": "e76651f4cdd5f815f5ad6c9d9796f81450ab285594171c3ddd9d7e1b24e9361a",
+      "issue_cases": 12,
+      "clean_cases": 12,
+      "true_positive": 12,
+      "true_negative": 12,
+      "recall": 1.0,
+      "specificity": 1.0,
+      "grounding": 0.805556,
+      "schema_compliance": 1.0,
+      "raw_calibration_score": 0.961111,
+      "weight_before_vendor_cap": 0.985643,
+      "frozen_weight": 0.985643
+    },
+    "qwen-3.8-max-preview-web": {
+      "provider": "qwen",
+      "result_path": "C:\\ai\\Extended notes on AI\\evaluations\\en-v1.0\\runs\\qwen-3.8-max-preview-web\\calibration\\normalized.json",
+      "result_sha256": "1d65f4f5bd4418c68f055abba0894c145379a7494d78fa8a4d54b78e8d801029",
+      "issue_cases": 12,
+      "clean_cases": 12,
+      "true_positive": 12,
+      "true_negative": 12,
+      "recall": 1.0,
+      "specificity": 1.0,
+      "grounding": 0.888889,
+      "schema_compliance": 1.0,
+      "raw_calibration_score": 0.977778,
+      "weight_before_vendor_cap": 1.002735,
+      "frozen_weight": 1.002735
+    },
+    "deepseek-v4-pro-web": {
+      "provider": "deepseek",
+      "result_path": "C:\\ai\\Extended notes on AI\\evaluations\\en-v1.0\\runs\\deepseek-v4-pro-web\\calibration\\normalized.json",
+      "result_sha256": "1d33eda290a8c9a9264ea02e691ec2588d055a3e71603218d653579a70dab378",
+      "issue_cases": 12,
+      "clean_cases": 12,
+      "true_positive": 12,
+      "true_negative": 12,
+      "recall": 1.0,
+      "specificity": 1.0,
+      "grounding": 0.888889,
+      "schema_compliance": 1.0,
+      "raw_calibration_score": 0.977778,
+      "weight_before_vendor_cap": 1.002735,
+      "frozen_weight": 1.002735
+    },
+    "claude-fable-5": {
+      "provider": "anthropic",
+      "result_path": "C:\\ai\\Extended notes on AI\\evaluations\\en-v1.0\\runs\\claude-fable-5\\calibration\\normalized.json",
+      "result_sha256": "e084a570ae8d0880cd62126dcbdb9720723785c32465857aada598e8909f98aa",
+      "issue_cases": 12,
+      "clean_cases": 12,
+      "true_positive": 12,
+      "true_negative": 12,
+      "recall": 1.0,
+      "specificity": 1.0,
+      "grounding": 0.972222,
+      "schema_compliance": 0.8,
+      "raw_calibration_score": 0.964444,
+      "weight_before_vendor_cap": 0.989061,
+      "frozen_weight": 0.989061
+    },
+    "gpt-5.6-sol": {
+      "provider": "openai",
+      "result_path": "C:\\ai\\Extended notes on AI\\evaluations\\en-v1.0\\runs\\gpt-5.6-sol\\calibration\\normalized.json",
+      "result_sha256": "98f33dd736e1911da868495b0c9a221cbcd8adc54a0859a7dc19552abbcd3f8a",
+      "issue_cases": 12,
+      "clean_cases": 12,
+      "true_positive": 12,
+      "true_negative": 12,
+      "recall": 1.0,
+      "specificity": 1.0,
+      "grounding": 0.972222,
+      "schema_compliance": 1.0,
+      "raw_calibration_score": 0.994444,
+      "weight_before_vendor_cap": 1.019826,
+      "frozen_weight": 1.019826
+    }
+  }
+}

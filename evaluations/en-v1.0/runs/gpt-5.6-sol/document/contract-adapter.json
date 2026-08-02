@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "adapter_id": "alternative-document-report-to-assessment-v1",
+  "source_file": "raw-response.md",
+  "source_sha256": "1e6c7cd9776ac596a6c9f40a1206d79054205d888cc352a05d5a0faacf2b6b55",
+  "source_parse_style": "supervisor_contract_plus_exact_json",
+  "output_file": "contract-adapted-response.json",
+  "output_sha256": "867e82ecd5e75a187f933e8a852bdc8770dd63c070b8c443159c01c28215caec",
+  "score_policy": "All ten model scores are copied unchanged.",
+  "field_mapping": {
+    "justification": "summary",
+    "deduction.evidence": [
+      "finding",
+      "evidence"
+    ],
+    "deduction.correction": "suggested_correction",
+    "criterion.confidence": "minimum confidence among that criterion's deductions; high when none",
+    "summary.strengths": "top_strengths, first five in model order",
+    "summary.most_important_improvements": "highest_priority_improvements, first five in model order",
+    "summary.residual_uncertainty": "overall_comment, concatenated without semantic rewriting"
+  },
+  "arrays_retained_only_in_raw_response": {
+    "extra_strengths_after_five": [],
+    "extra_improvements_after_five": [
+      "Complete a publication-focused English edit for idiom, concision, varied cadence, and malformed range references."
+    ]
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "decision": "exclude_attempt_and_allow_one_same-protocol_retry",
+  "decided_at_utc": "2026-08-02T15:16:28.949Z",
+  "reason_code": "malformed_json_single_extra_closing_brace",
+  "excluded_run_instance_id": "qwen-3.8-max-preview-web-document-20260802-001",
+  "excluded_raw_response_sha256": "f14bbd0f10cd378a047223b18427075d9c65e76495b47ae38f33a9fb1afe8d01",
+  "validator_error": "JSONDecodeError: expected comma delimiter at character 11689; strict normalizer did not produce normalized.json",
+  "coverage_observation": "UI accepted 736.5 KB attachment and response claimed complete coverage of sections 1-60 and appendices",
+  "candidate_scores_not_official": {
+    "technical_accuracy": 9,
+    "coverage": 9,
+    "clarity_for_nonspecialists": 9,
+    "technical_depth": 9,
+    "structure_and_navigation": 9,
+    "terminology_precision": 9,
+    "source_traceability": 9,
+    "practical_usefulness": 9,
+    "caveats_and_limitations": 9,
+    "english_quality": 9
+  },
+  "precommitted_retry_rule": {
+    "attempts": 1,
+    "same_packet_sha256": "f69fb4a972ef7ee868c0b9df9e6cba3b08f464ea1b14d6cc2124159f460e1d0e",
+    "same_model": "Qwen3.8-Max-Preview",
+    "same_mode": "Thinking",
+    "new_chat": true,
+    "accept_retry_if": "strict document schema validates, regardless of scores",
+    "third_attempt_allowed": false
+  },
+  "disclosure": "The excluded raw response remains public and has zero consensus weight."
+}

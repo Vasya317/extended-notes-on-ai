@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "calibration_id": "extended-notes-ai-calibration-v1",
+  "cases": {
+    "C01": {"classification": "clean"},
+    "C02": {"classification": "issue", "severity": "major", "grounding_groups": [["dense vector|learned vector|dense embedding"], ["embedding dimension|hidden (?:size|width)|not (?:the )?vocabulary"], ["one[- ]hot.*(?:before|lookup|not)|token id.*(?:index|lookup)"]]},
+    "C03": {"classification": "clean"},
+    "C04": {"classification": "issue", "severity": "major", "grounding_groups": [["top[- ]?p|nucleus"], ["cumulative probability|probability mass"], ["variable|varies|not fixed|smallest prefix"]]},
+    "C05": {"classification": "issue", "severity": "major", "grounding_groups": [["approximate|ANN"], ["not guaranteed|no guarantee|recall"], ["efSearch|ef_search|search parameter|construction parameter"]]},
+    "C06": {"classification": "clean"},
+    "C07": {"classification": "clean"},
+    "C08": {"classification": "issue", "severity": "major", "grounding_groups": [["parameters? (?:are|remain) fixed|does not update|not updated"], ["context|conversation state|prompt"], ["training|fine[- ]?tuning|separate"]]},
+    "C09": {"classification": "clean"},
+    "C10": {"classification": "issue", "severity": "moderate", "grounding_groups": [["sqrt\\s*\\(?d[_ ]?k|square root of (?:the )?key dimension|per[- ]head"], ["not.*d_model|head dimension"]]},
+    "C11": {"classification": "clean"},
+    "C12": {"classification": "issue", "severity": "major", "grounding_groups": [["lossy|rounding|approximation"], ["quality|accuracy|degrad"], ["hardware|kernel|memory bandwidth|not.*proportion"]]},
+    "C13": {"classification": "clean"},
+    "C14": {"classification": "issue", "severity": "major", "grounding_groups": [["norm|magnitude"], ["equivalent.*normaliz|only.*normalized|cosine.*normalized"], ["ranking|can differ|not.*same"]]},
+    "C15": {"classification": "clean"},
+    "C16": {"classification": "issue", "severity": "major", "grounding_groups": [["KV cache.*reuse|reuses?.*(?:key|value)|avoids? recomput"], ["memory.*grow|cache.*grow|linear.*sequence"], ["attention.*(?:grows|not constant)|each new token.*past"]]},
+    "C17": {"classification": "issue", "severity": "major", "grounding_groups": [["freeze|frozen.*base"], ["low[- ]rank.*adapter|adapter matrices"], ["merge|separate"]]},
+    "C18": {"classification": "issue", "severity": "major", "grounding_groups": [["not.*preferred|fine[- ]?tuning.*not.*fresh|stale|update.*training"], ["retrieval|RAG"], ["source attribution|provenance|citation"]]},
+    "C19": {"classification": "clean"},
+    "C20": {"classification": "clean"},
+    "C21": {"classification": "clean"},
+    "C22": {"classification": "issue", "severity": "major", "grounding_groups": [["protocol|interface|standard"], ["does not.*retrain|without.*retrain|not.*training architecture"], ["tools?|resources?|prompts?|server"]]},
+    "C23": {"classification": "clean"},
+    "C24": {"classification": "issue", "severity": "major", "grounding_groups": [["marker|citation.*not.*proof|does not prove"], ["verify|examine|support|entail"], ["source.*claim|claim.*source"]]}
+  }
+}

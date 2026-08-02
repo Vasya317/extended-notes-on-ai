@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "assessment_id": "extended-notes-on-ai-en-v1.0",
+  "path": "extended_notes_on_ai_en_v1.0.md",
+  "edition": "English v1.0",
+  "source_commit": "221f2c79d2036f8f3177c574e32d05f6ac006c1e",
+  "sha256": "a9fdbc80fadac3c826966d35595cd41a9b4216864c0de2606823ea1f6f284759",
+  "bytes": 745776,
+  "characters": 742963,
+  "words": 108324,
+  "lines": 8961
+}

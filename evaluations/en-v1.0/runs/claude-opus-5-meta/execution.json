@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "run_key": "claude-opus-5-meta",
+  "stage": "independent_meta_audit",
+  "status": "completed",
+  "surface": "Claude Code CLI, headless",
+  "access_type": "paid Max subscription",
+  "model": {
+    "exact_model_id": "claude-opus-5",
+    "reasoning_setting_requested": "max",
+    "reasoning_setting_reported": "max"
+  },
+  "controls": {
+    "filesystem": "read-only",
+    "web": false,
+    "shell": false,
+    "subagents": false,
+    "subagents_observed": 0
+  },
+  "run_id": "6ca542c6-fdcd-4976-9b7e-335371e30efb",
+  "started_utc": "2026-08-02T15:58:55.062187Z",
+  "completed_utc": "2026-08-02T16:14:16.231353Z",
+  "elapsed_seconds": 921.2,
+  "return_code": 0,
+  "execution_passed": true,
+  "contract_status": "complete",
+  "packet_sha256": "2a7e56e8b25a387617f65f406abba2543491821c80a96c14137b3f47b4cfbe60",
+  "artifact_sha256": "a9fdbc80fadac3c826966d35595cd41a9b4216864c0de2606823ea1f6f284759",
+  "raw_response_sha256": "d2ed26f556ba428ec689b3c46a424f56458ce015adfbc3b35ecf5da8cbeffe0b",
+  "contract_normalized_response_sha256": "16ba24c776560c7b9b361a9971d962df98d4ed2e1a5c8eda293c892d7121cb58",
+  "coverage": "targeted partial artifact read; all 14 moderate deductions and 18 minor deductions checked",
+  "privacy": "Account identifiers and local profile paths are intentionally omitted from the public execution record."
+}

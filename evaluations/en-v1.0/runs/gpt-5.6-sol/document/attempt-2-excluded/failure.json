@@ -1,0 +1,10 @@
+{
+  "schema_version": 1,
+  "run_instance_id": "en-v1-gpt-document-20260802-002",
+  "status": "excluded_local_runtime_failure",
+  "reason": "The sandbox blocked Codex CLI from opening its own service state database before the model process emitted any event.",
+  "model_events_observed": 0,
+  "score_status": "N/A",
+  "effective_document_weight": 0,
+  "replacement_run": "../../"
+}

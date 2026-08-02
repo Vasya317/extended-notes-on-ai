@@ -1,0 +1,8 @@
+{
+    "schema_version":  1,
+    "calibration_id":  "extended-notes-ai-calibration-v1",
+    "commitment_type":  "sha256-of-unrevealed-ground-truth-file",
+    "ground_truth_sha256":  "f53e67aa7a2d620b498c369ae7ed6ee8068b2dd60f3796b71e7cc76163217454",
+    "committed_at_utc":  "2026-08-02T12:32:03Z",
+    "reveal_policy":  "Publish the exact committed file only after all included calibration responses have been collected."
+}

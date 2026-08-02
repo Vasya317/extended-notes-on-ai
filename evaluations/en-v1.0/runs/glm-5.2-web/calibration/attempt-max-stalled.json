@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "run_key": "glm-5.2-web",
+  "run_instance_id": "glm-5.2-web-calibration-max-stalled-20260802-001",
+  "assessment_id": "extended-notes-on-ai-en-v1.0",
+  "phase": "calibration",
+  "provider": "Z.ai",
+  "model_display_name": "GLM-5.2",
+  "surface": "Z.ai Web",
+  "access": "signed-in free web access",
+  "reasoning_mode": "Deep Think Max",
+  "external_search": "off (globe data-active=false)",
+  "started_at_utc": "2026-08-02T13:17:13.466Z",
+  "stopped_at_utc": "2026-08-02T13:27:31.999Z",
+  "elapsed_ms": 618533,
+  "outcome": "excluded_failed_attempt",
+  "failure": "provider stall: no response tokens after the ten-minute control boundary",
+  "input_bytes": 7147,
+  "input_sha256": "7ef4ca251519c845aa90d5946cbdaacaf0cc91322e55b0e1553313d41f3cc2d5"
+}

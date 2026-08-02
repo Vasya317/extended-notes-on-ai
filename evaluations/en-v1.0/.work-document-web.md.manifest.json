@@ -1,0 +1,29 @@
+{
+    "schema_version":  1,
+    "kind":  "document",
+    "assessment_id":  "extended-notes-on-ai-en-v1.0",
+    "created_at_utc":  "2026-08-02T14:12:24.520647Z",
+    "combined_file":  ".work-document-web.md",
+    "combined_bytes":  754160,
+    "combined_sha256":  "f69fb4a972ef7ee868c0b9df9e6cba3b08f464ea1b14d6cc2124159f460e1d0e",
+    "sources":  [
+                    {
+                        "name":  "ASSESSMENT_PROMPT.md",
+                        "source_name":  "PROMPT.md",
+                        "bytes":  3623,
+                        "sha256":  "35d27b58f0379105e3008070dccb00ef043c17f36f8f20c91fbf7acb77f00bb1"
+                    },
+                    {
+                        "name":  "RUBRIC.md",
+                        "source_name":  "RUBRIC.md",
+                        "bytes":  4153,
+                        "sha256":  "1c7a2e2900dbdc3d9a6d8737cd8fac5dce81d5ec18f9520971ea05209a63b6ba"
+                    },
+                    {
+                        "name":  "extended_notes_on_ai_en_v1.0.md",
+                        "source_name":  "extended_notes_on_ai_en_v1.0.md",
+                        "bytes":  745776,
+                        "sha256":  "a9fdbc80fadac3c826966d35595cd41a9b4216864c0de2606823ea1f6f284759"
+                    }
+                ]
+}
