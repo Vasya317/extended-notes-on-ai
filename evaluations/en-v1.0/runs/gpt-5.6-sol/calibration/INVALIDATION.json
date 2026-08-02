@@ -1,0 +1,25 @@
+{
+    "schema_version":  1,
+    "decision":  "exclude_attempt_from_weighting_and_run_one_replacement",
+    "decided_at_utc":  "2026-08-02T14:06:34.7723280Z",
+    "reason_code":  "ambient_instruction_language_contamination",
+    "excluded_run_instance_id":  "gpt-5.6-sol-headless-calibration-20260802-001",
+    "excluded_raw_response_sha256":  "c64cb85d486c3c72fe53e9731ff0be713adce5c828dde8d472a48cd0d2e8ec61",
+    "evidence":  {
+                     "classification_result":  "24/24 correct; TP=12, TN=12, FP=0, FN=0",
+                     "response_language":  "Russian",
+                     "frozen_grounding_matcher_language":  "English",
+                     "observed_grounding":  0.208333,
+                     "raw_calibration_score":  0.841667,
+                     "ambient_source":  "global AGENTS.md language instruction automatically loaded by Codex CLI"
+                 },
+    "precommitted_replacement_rule":  {
+                                          "attempts":  1,
+                                          "same_core_packet_sha256":  "7ef4ca251519c845aa90d5946cbdaacaf0cc91322e55b0e1553313d41f3cc2d5",
+                                          "new_session":  true,
+                                          "only_adapter_change":  "Require all JSON string values to be in English and declare ambient repository language instructions inapplicable",
+                                          "accept_replacement_if":  "Response validates against the frozen calibration schema, regardless of whether its score is higher or lower",
+                                          "third_attempt_allowed":  false
+                                      },
+    "disclosure":  "The excluded attempt remains public and is not used in calibration weights."
+}

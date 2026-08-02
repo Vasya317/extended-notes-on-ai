@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "kind": "calibration",
+  "assessment_id": "extended-notes-on-ai-en-v1.0",
+  "created_at_utc": "2026-08-02T12:59:11.804661Z",
+  "combined_file": "COMBINED_PACKET.md",
+  "combined_bytes": 7147,
+  "combined_sha256": "7ef4ca251519c845aa90d5946cbdaacaf0cc91322e55b0e1553313d41f3cc2d5",
+  "sources": [
+    {
+      "name": "CALIBRATION_PROMPT.md",
+      "source_name": "PROMPT.md",
+      "bytes": 1535,
+      "sha256": "75d60770454b7c5e1e62a02ed196615cc69589b2e50057f6872b5310e83afebb"
+    },
+    {
+      "name": "CALIBRATION_CASES.md",
+      "source_name": "PACKET.md",
+      "bytes": 5103,
+      "sha256": "c7d98742562e0854fa73202317e412c2063152d25a0df3a1d4fbc84ea579e9e3"
+    }
+  ]
+}

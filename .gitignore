@@ -16,6 +16,16 @@
 !/scripts/
 !/scripts/build_pdfs.py
 !/scripts/verify_release.py
+!/scripts/evaluation_tools.py
+!/scripts/render_evaluation.py
+!/scripts/validate_meta_audit.py
+!/tests/
+!/tests/test_evaluation_tools.py
+!/tests/test_render_evaluation.py
+!/tests/test_validate_meta_audit.py
+!/evaluations/
+!/evaluations/**
+/evaluations/en-v1.0/.work-document-web.md
 !/.github/
 !/.github/workflows/
 !/.github/workflows/verify.yml

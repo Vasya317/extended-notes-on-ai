@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import hashlib
+import json
 import re
 import sys
 from pathlib import Path
@@ -9,6 +10,7 @@ from pypdf import PdfReader
 
 
 ROOT = Path(__file__).resolve().parents[1]
+EVAL_ROOT = ROOT / "evaluations" / "en-v1.0"
 
 RELEASES = [
     {
@@ -45,6 +47,17 @@ PUBLIC_ENGLISH_FILES = [
     ROOT / "docs" / "AI-METHODOLOGY.md",
     ROOT / "docs" / "VALIDATION.md",
     ROOT / "assets" / "README.md",
+    EVAL_ROOT / "README.md",
+    EVAL_ROOT / "ACCESS.md",
+    EVAL_ROOT / "METHODOLOGY.md",
+    EVAL_ROOT / "MODEL_MANIFEST.md",
+    EVAL_ROOT / "PROMPT.md",
+    EVAL_ROOT / "RUBRIC.md",
+    EVAL_ROOT / "META_AUDIT_PROMPT.md",
+    EVAL_ROOT / "PREVIEW.md",
+    EVAL_ROOT / "models.json",
+    EVAL_ROOT / "META_AUDIT.json",
+    EVAL_ROOT / "META_AUDIT_VALIDATION.json",
 ]
 
 failures: list[str] = []
@@ -178,6 +191,75 @@ check("CHANGES.md" in readme, "README: CHANGES link present")
 check("AI-METHODOLOGY.md" in readme, "README: AI methodology link present")
 check("Author and Responsible Editor" in readme, "README: responsible authorship stated")
 
+assessment_start = "<!-- MODEL-ASSESSMENT:START -->"
+assessment_end = "<!-- MODEL-ASSESSMENT:END -->"
+check(readme.count(assessment_start) == 1, "README: one assessment start marker")
+check(readme.count(assessment_end) == 1, "README: one assessment end marker")
+check(
+    readme.find(assessment_start) < readme.find("## Read or download"),
+    "README: assessment precedes read and download links",
+)
+assessment_lines = readme[
+    readme.index(assessment_start) : readme.index(assessment_end)
+].splitlines()
+table_start = next(
+    (index for index, line in enumerate(assessment_lines) if line.startswith("| Criterion |")),
+    -1,
+)
+table_end = next(
+    (
+        index
+        for index, line in enumerate(assessment_lines)
+        if line.startswith("| Effective consensus share |")
+    ),
+    -1,
+)
+check(table_start >= 0 and table_end >= table_start, "README: assessment score table exists")
+if table_start >= 0 and table_end >= table_start:
+    score_table = assessment_lines[table_start : table_end + 1]
+    check(len(score_table) == 15, "README: assessment score table has 15 rows", str(len(score_table)))
+    check(
+        all(line.count("|") == 7 for line in score_table),
+        "README: assessment table has six stable columns",
+    )
+    header = score_table[0]
+    labels = ["Gemini 3.6 Flash", "Claude Fable 5", "Qwen3.8 Max Preview", "GPT-5.6 Sol"]
+    positions = [header.find(label) for label in labels]
+    check(
+        all(position >= 0 for position in positions) and positions == sorted(positions),
+        "README: model columns follow frozen calibration order",
+        repr(positions),
+    )
+check("\ufffd" not in readme, "README: replacement characters absent")
+check("Weighted consensus: 8.93/10" in readme, "README: final consensus displayed")
+check("DeepSeek V4-Pro is N/A, not a low score" in readme, "README: DeepSeek N/A disclosed")
+check("Vasily Stodolsky designed the project" in readme, "README: evaluation authorship disclosed")
+
+artifact_record = json.loads((EVAL_ROOT / "ARTIFACT.json").read_text(encoding="utf-8"))
+check(
+    artifact_record["sha256"] == sha256(ROOT / "extended_notes_on_ai_en_v1.0.md").lower(),
+    "Evaluation: immutable artifact hash matches",
+)
+aggregate = json.loads((EVAL_ROOT / "AGGREGATE.json").read_text(encoding="utf-8"))
+check(aggregate["overall_weighted_consensus"] == 8.93, "Evaluation: aggregate is 8.93")
+meta_validation = json.loads(
+    (EVAL_ROOT / "META_AUDIT_VALIDATION.json").read_text(encoding="utf-8")
+)
+check(meta_validation["errors"] == [], "Evaluation: meta-audit has no validation errors")
+check(
+    meta_validation["moderate_check_counts"]["actual_total"] == 14,
+    "Evaluation: all 14 moderate deductions were checked",
+)
+check(
+    meta_validation["finding_severity_counts"] == {"minor": 21, "moderate": 14},
+    "Evaluation: structured meta-audit count is 14 moderate and 21 minor",
+)
+check(
+    {item["code"] for item in meta_validation["warnings"]}
+    == {"summary_moderate_count_mismatch", "summary_minor_count_mismatch"},
+    "Evaluation: both Opus prose count warnings are disclosed",
+)
+
 readme_links = re.findall(r"\[[^\]]+\]\(([^)]+)\)", readme)
 local_readme_links = [
     target
@@ -187,7 +269,7 @@ local_readme_links = [
 missing_readme_targets = []
 for target in local_readme_links:
     path_text = target.split("?", 1)[0].split("#", 1)[0]
-    if path_text and not (ROOT / path_text).is_file():
+    if path_text and not (ROOT / path_text).exists():
         missing_readme_targets.append(target)
 check(
     not missing_readme_targets,
@@ -232,6 +314,22 @@ for path in PUBLIC_ENGLISH_FILES:
         text = path.read_text(encoding="utf-8")
         cyrillic = re.findall(r"[\u0400-\u04ff]", text)
         check(not cyrillic, f"Public support file is English-only: {path.relative_to(ROOT)}", f"{len(cyrillic)} Cyrillic characters")
+
+evaluation_text = "\n".join(
+    path.read_text(encoding="utf-8", errors="replace")
+    for path in EVAL_ROOT.rglob("*")
+    if path.is_file() and path.suffix.lower() in {".md", ".json"}
+)
+sensitive_patterns = {
+    "consumer email": r"[A-Z0-9._%+-]+@(?:gmail|outlook|yahoo|protonmail)\.com",
+    "local user profile": r"C:\\Users\\Admin",
+    "known account identifier": r"vc5993233",
+}
+for label, pattern in sensitive_patterns.items():
+    check(
+        re.search(pattern, evaluation_text, flags=re.IGNORECASE) is None,
+        f"Evaluation: no {label} in public text logs",
+    )
 
 obsolete = [
     ROOT / "output" / "pdf" / "how_modern_ai_works_en_v1.0.pdf",

@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "run_key": "deepseek-v4-pro-web",
+  "assessment_id": "extended-notes-on-ai-en-v1.0",
+  "phase": "document",
+  "status": "excluded_technical_failure",
+  "failure_class": "provider_context_limit",
+  "provider_message": "Превышение лимита на 78%",
+  "provider_message_english": "Limit exceeded by 78%",
+  "score_status": "N/A",
+  "effective_document_weight": 0,
+  "retry_policy": "No document retry: the complete frozen packet cannot fit the selected provider surface, and selective reading is prohibited.",
+  "evidence_file": "context-limit.png",
+  "evidence_sha256": "e37b7ed25898af68199d8c7b076ed6e7610934068cd037d7fd03ae94ab7826f7"
+}

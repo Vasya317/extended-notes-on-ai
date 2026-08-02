@@ -1,0 +1,51 @@
+{
+  "status": "pass_with_warning",
+  "errors": [],
+  "warnings": [
+    {
+      "code": "summary_moderate_count_mismatch",
+      "message": "The prose summary says 7 supported plus 6 partly supported moderate findings, while the structured finding_checks array contains 8 supported plus 6 partly supported. The structured array is used for published counts.",
+      "structured_counts": {
+        "partly_supported": 6,
+        "supported": 8
+      }
+    },
+    {
+      "code": "summary_minor_count_mismatch",
+      "message": "The prose says 18 minor findings were checked, while the structured finding_checks array contains 21. The structured array is used for published counts.",
+      "structured_count": 21
+    }
+  ],
+  "finding_check_count": 35,
+  "finding_severity_counts": {
+    "minor": 21,
+    "moderate": 14
+  },
+  "finding_verdict_counts": {
+    "not_verifiable": 2,
+    "partly_supported": 11,
+    "supported": 21,
+    "unsupported": 1
+  },
+  "publication_effect_counts": {
+    "qualify tooltip": 14,
+    "remove tooltip": 1,
+    "retain tooltip": 20
+  },
+  "moderate_check_counts": {
+    "expected_total": 14,
+    "actual_total": 14,
+    "by_verdict": {
+      "partly_supported": 6,
+      "supported": 8
+    }
+  },
+  "schema_version": 1,
+  "audit_id": "extended-notes-ai-en-v1-meta-audit-v1",
+  "artifact_sha256": "a9fdbc80fadac3c826966d35595cd41a9b4216864c0de2606823ea1f6f284759",
+  "canonical_response_sha256": "16ba24c776560c7b9b361a9971d962df98d4ed2e1a5c8eda293c892d7121cb58",
+  "raw_response_sha256": "d2ed26f556ba428ec689b3c46a424f56458ce015adfbc3b35ecf5da8cbeffe0b",
+  "normalization_style": "supervisor_contract_plus_exact_json",
+  "schema_compliance": 1.0,
+  "meta_audit_json_sha256": "e1fdc80d088b7e5dcec1eaca52dcf9a55dadf0488788f9192f9d6cd39d99f7d6"
+}

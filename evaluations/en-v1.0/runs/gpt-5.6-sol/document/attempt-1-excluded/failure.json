@@ -1,0 +1,9 @@
+{
+  "schema_version": 1,
+  "run_instance_id": "en-v1-gpt-document-20260802-001",
+  "status": "excluded_external_interruption",
+  "reason": "The owned process was interrupted during a user-turn transition before a terminal model response or report was produced.",
+  "score_status": "N/A",
+  "effective_document_weight": 0,
+  "replacement_run": "../../"
+}
