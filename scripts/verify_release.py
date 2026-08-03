@@ -202,6 +202,7 @@ check(
 assessment_lines = readme[
     readme.index(assessment_start) : readme.index(assessment_end)
 ].splitlines()
+assessment_text = "\n".join(assessment_lines)
 table_start = next(
     (index for index, line in enumerate(assessment_lines) if line.startswith("| Criterion |")),
     -1,
@@ -242,6 +243,49 @@ check(
 )
 aggregate = json.loads((EVAL_ROOT / "AGGREGATE.json").read_text(encoding="utf-8"))
 check(aggregate["overall_weighted_consensus"] == 8.93, "Evaluation: aggregate is 8.93")
+
+score_link_pattern = re.compile(
+    r'\[(?P<score>\d+(?:\.\d+)?)\]\('
+    r'(?P<target>evaluations/en-v1\.0/runs/[^/]+/document/normalized\.json) '
+    r'"(?P<title>[^"]+)"\)'
+)
+score_links = list(score_link_pattern.finditer(assessment_text))
+expected_score_links = 0
+for run_key in aggregate["model_order"]:
+    result = json.loads(
+        (EVAL_ROOT / "runs" / run_key / "document" / "normalized.json").read_text(
+            encoding="utf-8"
+        )
+    )
+    expected_score_links += sum(
+        float(item["score"]) < 10 for item in result["criteria"]
+    )
+check(
+    len(score_links) == expected_score_links,
+    "README: every sub-10 score is a discoverable hover link",
+    f"{len(score_links)} / {expected_score_links}",
+)
+check(
+    all(float(match.group("score")) < 10 for match in score_links),
+    "README: score links are limited to deductions below 10",
+)
+check(
+    all(match.group("title").strip() for match in score_links),
+    "README: every score link carries a non-empty hover title",
+)
+check("<abbr" not in assessment_text, "README: GitHub-stripped abbr tooltips absent")
+check(
+    "Scores below 10 are links" in assessment_text,
+    "README: score interaction guidance present",
+)
+check(
+    re.search(
+        r'\[10(?:\.0+)?\]\([^)]*normalized\.json',
+        assessment_text,
+    )
+    is None,
+    "README: perfect scores remain plain text",
+)
 meta_validation = json.loads(
     (EVAL_ROOT / "META_AUDIT_VALIDATION.json").read_text(encoding="utf-8")
 )
@@ -260,7 +304,13 @@ check(
     "Evaluation: both Opus prose count warnings are disclosed",
 )
 
-readme_links = re.findall(r"\[[^\]]+\]\(([^)]+)\)", readme)
+readme_links = [
+    match.group("target")
+    for match in re.finditer(
+        r'\[[^\]]+\]\((?P<target>\S+)(?:\s+"[^"]*")?\)',
+        readme,
+    )
+]
 local_readme_links = [
     target
     for target in readme_links

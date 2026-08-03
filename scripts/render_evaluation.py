@@ -111,12 +111,20 @@ def score_cell(
     criterion_id: str,
     run_key: str,
     checks: list[dict[str, Any]],
+    link_prefix: str,
 ) -> str:
     if result is None:
         return "Pending"
     item = next(value for value in result["criteria"] if value["id"] == criterion_id)
+    score = item["score"]
+    if float(score) >= 10:
+        return str(score)
     title = html.escape(deduction_tooltip(item, run_key, checks), quote=True)
-    return f'<abbr title="{title}">{item["score"]}</abbr>'
+    result_link = link(
+        link_prefix,
+        f"evaluations/en-v1.0/runs/{run_key}/document/normalized.json",
+    )
+    return f'[{score}]({result_link} "{title}")'
 
 
 def overall_cell(result: dict[str, Any] | None) -> str:
@@ -173,7 +181,8 @@ def render_block(
         "of correctness. Every included evaluator receives the same frozen artifact,",
         "rubric, and blind calibration packet. Columns are ordered by calibration",
         "performance within this assessment, not by a claimed universal intelligence",
-        "ranking. Hover a numeric score to read that model's localized deductions.",
+        "ranking. Scores below 10 are links: hover for that model's localized",
+        "deductions, or click to open the complete assessment log.",
         "",
         f"[Exact prompt]({link(link_prefix, 'evaluations/en-v1.0/PROMPT.md')}) · "
         f"[Anchored rubric]({link(link_prefix, 'evaluations/en-v1.0/RUBRIC.md')}) · "
@@ -207,6 +216,7 @@ def render_block(
                 criterion_id,
                 run_key,
                 meta_checks.get((run_key, criterion_id), []),
+                link_prefix,
             )
             for run_key in order
         )
