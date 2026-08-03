@@ -1,0 +1,40 @@
+name: Broken link or navigation
+description: Report a dead URL, incorrect anchor, or navigation target.
+title: "[Link]: "
+labels:
+  - broken-link
+body:
+  - type: dropdown
+    id: surface
+    attributes:
+      label: Surface
+      options:
+        - README
+        - English Markdown
+        - Russian Markdown
+        - English PDF
+        - Russian PDF
+        - Repository documentation
+    validations:
+      required: true
+  - type: input
+    id: location
+    attributes:
+      label: Location
+      placeholder: "Section, page, line, or visible link text"
+    validations:
+      required: true
+  - type: input
+    id: target
+    attributes:
+      label: Current target
+      description: Paste the broken or incorrect destination if available.
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: Observed result
+      description: Explain what opens and what should open instead.
+    validations:
+      required: true

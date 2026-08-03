@@ -27,6 +27,8 @@
 !/evaluations/**
 /evaluations/en-v1.0/.work-document-web.md
 !/.github/
+!/.github/ISSUE_TEMPLATE/
+!/.github/ISSUE_TEMPLATE/*.yml
 !/.github/workflows/
 !/.github/workflows/verify.yml
 !/docs/
@@ -35,3 +37,8 @@
 !/assets/
 !/assets/README.md
 !/assets/extended-notes-on-ai-social.png
+!/assets/preview-transformer.png
+!/assets/preview-numerical-walkthrough.png
+!/assets/preview-vector-rag.png
+!/LICENSE-CODE.md
+!/SHA256SUMS.txt

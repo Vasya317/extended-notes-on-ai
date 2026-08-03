@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import importlib.util
 import re
+import tempfile
 import unittest
 from pathlib import Path
 
@@ -47,6 +48,12 @@ class RenderEvaluationTests(unittest.TestCase):
         self.assertIn("MiniMax M3", self.block)
         self.assertIn("Claude Opus 5 meta-auditor", self.block)
         self.assertIn("Meta-audit removed the sole deduction", self.block)
+        self.assertIn("## Reproducible multi-model review", self.block)
+        self.assertIn(
+            "<summary><strong>Open the complete score table and deduction summaries</strong></summary>",
+            self.block,
+        )
+        self.assertIn("On any device, click the score", self.block)
 
     def test_primary_markdown_table_has_six_columns(self) -> None:
         lines = self.block.splitlines()
@@ -85,6 +92,27 @@ class RenderEvaluationTests(unittest.TestCase):
         )
         self.assertNotIn("<abbr", self.block)
         self.assertIn("Scores below 10 are links", self.block)
+
+    def test_injection_without_markers_uses_contents_anchor(self) -> None:
+        temporary_root = ROOT / "tmp"
+        temporary_root.mkdir(exist_ok=True)
+        with tempfile.TemporaryDirectory(dir=temporary_root) as temp_dir:
+            readme = Path(temp_dir) / "README.md"
+            readme.write_text(
+                "# Example\n\n## Inside the notes\n\nPreview.\n\n## Complete contents\n",
+                encoding="utf-8",
+            )
+            render_evaluation.inject_readme(readme, self.block)
+            updated = readme.read_text(encoding="utf-8")
+
+        self.assertLess(
+            updated.index(render_evaluation.START_MARKER),
+            updated.index("## Complete contents"),
+        )
+        self.assertGreater(
+            updated.index(render_evaluation.START_MARKER),
+            updated.index("## Inside the notes"),
+        )
 
     def test_disclosure_and_public_text_are_clean(self) -> None:
         self.assertIn("Vasily Stodolsky designed the project", self.block)

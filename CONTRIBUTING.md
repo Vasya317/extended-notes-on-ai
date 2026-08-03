@@ -16,7 +16,7 @@ Use issues for factual corrections, broken links, unclear explanations, renderin
 
 ## Pull requests
 
-Keep changes focused and preserve the book's navigation contract.
+Keep changes focused and preserve the notes' navigation contract.
 
 - Public repository metadata and supporting documents must remain in English.
 - Do not renumber sections or term cards without an explicit migration plan.
@@ -25,6 +25,10 @@ Keep changes focused and preserve the book's navigation contract.
 - Dated market claims require a date label and a primary source.
 - Run `python scripts/verify_release.py` before submitting.
 - Do not submit bulk AI-generated prose without source verification and human editorial review.
+
+## Contribution licensing
+
+By submitting a contribution, you agree that content changes are provided under CC BY 4.0 and software changes are provided under the MIT License, according to [LICENSE.md](LICENSE.md). You retain copyright in your contribution.
 
 ## Editorial responsibility
 
