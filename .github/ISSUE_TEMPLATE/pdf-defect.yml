@@ -1,0 +1,46 @@
+name: PDF defect
+description: Report a reproducible rendering, bookmark, link, or accessibility problem.
+title: "[PDF]: "
+labels:
+  - pdf
+body:
+  - type: dropdown
+    id: edition
+    attributes:
+      label: Edition
+      options:
+        - English v1.0
+        - Russian v6
+    validations:
+      required: true
+  - type: input
+    id: page
+    attributes:
+      label: PDF page
+      placeholder: "Example: 125"
+    validations:
+      required: true
+  - type: dropdown
+    id: viewer
+    attributes:
+      label: Viewer
+      options:
+        - Browser PDF viewer
+        - Adobe Acrobat
+        - macOS Preview
+        - Mobile viewer
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: defect
+    attributes:
+      label: Reproduction and observed defect
+      description: Include the operating system, viewer version if known, and exact steps.
+    validations:
+      required: true
+  - type: textarea
+    id: attachment
+    attributes:
+      label: Screenshot or additional context
+      description: Drag a screenshot here if it helps identify the problem.

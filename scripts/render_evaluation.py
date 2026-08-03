@@ -170,7 +170,7 @@ def render_block(
     heading_cells.append("Weighted consensus")
     lines = [
         START_MARKER,
-        "## Independent multi-model assessment",
+        "## Reproducible multi-model review",
         "",
         "**English edition v1.0 · immutable artifact · SHA-256 "
         "`a9fdbc80fadac3c826966d35595cd41a9b4216864c0de2606823ea1f6f284759`**",
@@ -181,8 +181,8 @@ def render_block(
         "of correctness. Every included evaluator receives the same frozen artifact,",
         "rubric, and blind calibration packet. Columns are ordered by calibration",
         "performance within this assessment, not by a claimed universal intelligence",
-        "ranking. Scores below 10 are links: hover for that model's localized",
-        "deductions, or click to open the complete assessment log.",
+        "ranking. Full scores, localized deductions, execution surfaces, and raw",
+        "logs remain public below.",
         "",
         f"[Exact prompt]({link(link_prefix, 'evaluations/en-v1.0/PROMPT.md')}) · "
         f"[Anchored rubric]({link(link_prefix, 'evaluations/en-v1.0/RUBRIC.md')}) · "
@@ -191,6 +191,12 @@ def render_block(
         f"[Meta-audit]({link(link_prefix, 'evaluations/en-v1.0/META_AUDIT.json')}) · "
         f"[Validation receipt]({link(link_prefix, 'evaluations/en-v1.0/META_AUDIT_VALIDATION.json')}) · "
         f"[All logs]({link(link_prefix, 'evaluations/en-v1.0/runs/')})",
+        "",
+        "<details>",
+        "<summary><strong>Open the complete score table and deduction summaries</strong></summary>",
+        "",
+        "Scores below 10 are links. On desktop, hover for the localized deduction.",
+        "On any device, click the score to open that model's complete assessment log.",
         "",
         "| " + " | ".join(heading_cells) + " |",
         "| " + " | ".join(["---"] + ["---:"] * (len(heading_cells) - 1)) + " |",
@@ -269,6 +275,8 @@ def render_block(
             "cross-link destinations, coarse source attribution, and malformed ranges.",
             "It checked all 14 moderate deductions, retained all four scored runs, and",
             "marked one unsupported Qwen deduction for removal from hover text.",
+            "",
+            "</details>",
         ]
     )
 
@@ -335,10 +343,10 @@ def inject_readme(readme_path: Path, block: str) -> None:
         end = text.index(END_MARKER, start) + len(END_MARKER)
         updated = text[:start] + block.strip() + text[end:]
     else:
-        hero = "![Extended Notes on AI](assets/extended-notes-on-ai-social.png)"
-        if text.count(hero) != 1:
-            raise ValueError("README hero insertion point is missing or ambiguous")
-        updated = text.replace(hero, hero + "\n\n" + block.strip(), 1)
+        anchor = "## Complete contents"
+        if text.count(anchor) != 1:
+            raise ValueError("README assessment insertion point is missing or ambiguous")
+        updated = text.replace(anchor, block.strip() + "\n\n" + anchor, 1)
     readme_path.write_text(updated.rstrip() + "\n", encoding="utf-8", newline="\n")
 
 

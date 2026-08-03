@@ -1,0 +1,32 @@
+name: Translation issue
+description: Report a mismatch, awkward wording, or terminology problem between editions.
+title: "[Translation]: "
+labels:
+  - translation
+body:
+  - type: input
+    id: location
+    attributes:
+      label: Location
+      placeholder: "Section, term-card number, Markdown line, or PDF page"
+    validations:
+      required: true
+  - type: textarea
+    id: english
+    attributes:
+      label: English passage
+    validations:
+      required: true
+  - type: textarea
+    id: russian
+    attributes:
+      label: Corresponding Russian passage
+    validations:
+      required: true
+  - type: textarea
+    id: suggestion
+    attributes:
+      label: Issue and suggested correction
+      description: Explain the semantic or terminological mismatch.
+    validations:
+      required: true

@@ -1,0 +1,54 @@
+name: Factual correction
+description: Report a technical statement that may be inaccurate or insufficiently qualified.
+title: "[Correction]: "
+labels:
+  - correction
+body:
+  - type: dropdown
+    id: edition
+    attributes:
+      label: Edition
+      options:
+        - English v1.0
+        - Russian v6
+        - Both editions
+    validations:
+      required: true
+  - type: input
+    id: location
+    attributes:
+      label: Location
+      description: Give the section, term-card number, Markdown line, or PDF page.
+      placeholder: "Example: section 19, Term 2.07, English PDF page 94"
+    validations:
+      required: true
+  - type: textarea
+    id: statement
+    attributes:
+      label: Current statement
+      description: Quote only the shortest passage needed to identify the issue.
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: What appears wrong or unclear
+      description: Explain the technical problem and the expected correction.
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Supporting evidence
+      description: Link a primary source, specification, reproducible example, or calculation where possible.
+    validations:
+      required: true
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Checklist
+      options:
+        - label: I checked that this issue is not already open.
+          required: true
+        - label: I identified the edition and exact location.
+          required: true

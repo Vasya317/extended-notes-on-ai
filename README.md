@@ -2,22 +2,82 @@
 
 # Extended Notes on AI
 
-**A bilingual, source-backed technical guide from neural-network mechanics and Transformer internals to RAG, agents, inference infrastructure, safety, evaluation, and reference architectures.**
+**Free, source-backed technical notes on how modern AI systems work, from neural-network mechanics and Transformer internals to vector RAG, agents, inference infrastructure, safety, and evaluation.**
 
 **English edition v1.0 (primary) · Russian edition v6 (second)**
 
-[![English edition](https://img.shields.io/badge/English-v1.0-1b4f8a)](extended_notes_on_ai_en_v1.0.md)
-[![Russian edition](https://img.shields.io/badge/Russian-v6-0f6f6a)](extended_notes_on_ai_ru_v6.md)
+[![Read English](https://img.shields.io/badge/Read-English_v1.0-1b4f8a)](extended_notes_on_ai_en_v1.0.md)
+[![Download English PDF](https://img.shields.io/badge/Download-English_PDF-0b6e4f)](https://github.com/Vasya317/extended-notes-on-ai/releases/download/v1.0/extended_notes_on_ai_en_v1.0.pdf)
+
+[![Read Russian](https://img.shields.io/badge/Read-Russian_v6-0f6f6a)](extended_notes_on_ai_ru_v6.md)
+[![Download Russian PDF](https://img.shields.io/badge/Download-Russian_PDF-0b6e4f)](https://github.com/Vasya317/extended-notes-on-ai/releases/download/v1.0/extended_notes_on_ai_ru_v6.pdf)
+
 [![Chapters](https://img.shields.io/badge/technical_chapters-60-5b3f8a)](#complete-contents)
 [![Term cards](https://img.shields.io/badge/term_cards-230-8a5a2b)](#what-is-inside)
 [![Sources](https://img.shields.io/badge/bibliography-137_sources-2f6b3a)](#evidence-and-validation)
+[![Verify release](https://github.com/Vasya317/extended-notes-on-ai/actions/workflows/verify.yml/badge.svg?branch=main)](https://github.com/Vasya317/extended-notes-on-ai/actions/workflows/verify.yml)
+[![Content license](https://img.shields.io/badge/content-CC_BY_4.0-2f6b3a)](LICENSE.md)
+[![Code license](https://img.shields.io/badge/code-MIT-2f6b3a)](LICENSE-CODE.md)
 
 </div>
 
 ![Extended Notes on AI](assets/extended-notes-on-ai-social.png)
 
+## Read or download
+
+| Edition | Read in the repository | Download the versioned PDF | Pages |
+|---|---|---|---:|
+| **English v1.0 · primary** | [Markdown](extended_notes_on_ai_en_v1.0.md) | [PDF](https://github.com/Vasya317/extended-notes-on-ai/releases/download/v1.0/extended_notes_on_ai_en_v1.0.pdf) | 268 |
+| **Russian v6 · second** | [Markdown](extended_notes_on_ai_ru_v6.md) | [PDF](https://github.com/Vasya317/extended-notes-on-ai/releases/download/v1.0/extended_notes_on_ai_ru_v6.pdf) | 284 |
+
+The English edition is presented first throughout the public release. Both editions share the same 60-section architecture, source registry, glossary system, and four-level term-card numbering. Release assets are versioned and covered by [SHA-256 checksums](SHA256SUMS.txt).
+
+## Who this is for
+
+- Software engineers and technical leads who need a structured route from model mechanics to production systems.
+- Students and newcomers who are comfortable with basic algebra and code but do not yet have a complete map of modern AI.
+- Practitioners who want a source-backed reference for Transformers, retrieval, agents, serving, safety, and evaluation.
+
+The notes are designed for study and engineering reference. They do not replace the cited primary sources, implementation documentation, or human peer review.
+
+## Start by task
+
+| Goal | Recommended starting point |
+|---|---|
+| Follow one request from text to generated answer | [§1. Inference: From Request to Response](extended_notes_on_ai_en_v1.0.md?plain=1#L167), then §§8, 14, and 15 |
+| Understand a Transformer block | [§9. How a Transformer Works](extended_notes_on_ai_en_v1.0.md?plain=1#L1696), then §§10-13 and 18 |
+| Build or evaluate vector RAG | [§32. Vector RAG](extended_notes_on_ai_en_v1.0.md?plain=1#L3932), then §§34-44 |
+| Design tools, MCP, and agent loops | [§45. Tools and MCP](extended_notes_on_ai_en_v1.0.md?plain=1#L5082), then §§46 and 49-53 |
+| Reason about serving, safety, and observability | [§48. Reliability, Safety, and Control](extended_notes_on_ai_en_v1.0.md?plain=1#L5265), then §§54-56 |
+| Compare project architectures | [§60. Reference Architectures for AI Systems](extended_notes_on_ai_en_v1.0.md?plain=1#L6289) |
+
+## What is inside
+
+- **60 technical chapters** organized into six parts.
+- **230 term cards:** 218 full definitions and 12 short cross-reference cards.
+- **137 bibliography entries** with source markers connected to a section-by-section claim registry.
+- **A practical reading map** for readers who want to jump directly to Transformers, vector RAG, MCP, agents, serving, safety, or project architecture.
+- **Worked numerical examples**, including an end-to-end walkthrough grounded in the official Meta Llama 3.1 8B configuration.
+- **Engineering callouts** that separate stable foundations, implementation choices, and dated market snapshots.
+- **Two audited PDF editions** with clickable navigation, bookmarks, versioned headers and footers, and synchronized end matter.
+
+## Inside the notes
+
+<table>
+<tr>
+<td width="33%"><a href="extended_notes_on_ai_en_v1.0.md?plain=1#L1696"><img src="assets/preview-transformer.png" alt="Transformer chapter and term card preview" width="100%"></a></td>
+<td width="33%"><a href="extended_notes_on_ai_en_v1.0.md?plain=1#L2105"><img src="assets/preview-numerical-walkthrough.png" alt="Numerical Llama 3.1 8B walkthrough preview" width="100%"></a></td>
+<td width="33%"><a href="extended_notes_on_ai_en_v1.0.md?plain=1#L3932"><img src="assets/preview-vector-rag.png" alt="Vector RAG chapter and term card preview" width="100%"></a></td>
+</tr>
+<tr>
+<td><strong>Transformer anatomy</strong><br>Mechanics, dimensions, and linked terminology.</td>
+<td><strong>Worked numbers</strong><br>A request walkthrough grounded in Llama 3.1 8B.</td>
+<td><strong>Vector RAG</strong><br>The path from documents and retrieval to a grounded answer.</td>
+</tr>
+</table>
+
 <!-- MODEL-ASSESSMENT:START -->
-## Independent multi-model assessment
+## Reproducible multi-model review
 
 **English edition v1.0 · immutable artifact · SHA-256 `a9fdbc80fadac3c826966d35595cd41a9b4216864c0de2606823ea1f6f284759`**
 
@@ -27,10 +87,16 @@ This is a disclosed AI-model assessment, not human peer review or proof
 of correctness. Every included evaluator receives the same frozen artifact,
 rubric, and blind calibration packet. Columns are ordered by calibration
 performance within this assessment, not by a claimed universal intelligence
-ranking. Scores below 10 are links: hover for that model's localized
-deductions, or click to open the complete assessment log.
+ranking. Full scores, localized deductions, execution surfaces, and raw
+logs remain public below.
 
 [Exact prompt](evaluations/en-v1.0/PROMPT.md) · [Anchored rubric](evaluations/en-v1.0/RUBRIC.md) · [Methodology](evaluations/en-v1.0/METHODOLOGY.md) · [Access and surfaces](evaluations/en-v1.0/ACCESS.md) · [Meta-audit](evaluations/en-v1.0/META_AUDIT.json) · [Validation receipt](evaluations/en-v1.0/META_AUDIT_VALIDATION.json) · [All logs](evaluations/en-v1.0/runs/)
+
+<details>
+<summary><strong>Open the complete score table and deduction summaries</strong></summary>
+
+Scores below 10 are links. On desktop, hover for the localized deduction.
+On any device, click the score to open that model's complete assessment log.
 
 | Criterion | [Gemini 3.6 Flash](evaluations/en-v1.0/runs/gemini-3.6-flash/document/normalized.json)<br><sub>Gemini Web</sub> | [Claude Fable 5](evaluations/en-v1.0/runs/claude-fable-5/document/normalized.json)<br><sub>Claude Code CLI, headless</sub> | [Qwen3.8 Max Preview](evaluations/en-v1.0/runs/qwen-3.8-max-preview-web/document/normalized.json)<br><sub>Qwen Studio Web</sub> | [GPT-5.6 Sol](evaluations/en-v1.0/runs/gpt-5.6-sol/document/normalized.json)<br><sub>Codex CLI, headless</sub> | Weighted consensus |
 | --- | ---: | ---: | ---: | ---: | ---: |
@@ -58,6 +124,8 @@ verified the strongest convergences: duplicated passages, wrong semantic
 cross-link destinations, coarse source attribution, and malformed ranges.
 It checked all 14 moderate deductions, retained all four scored runs, and
 marked one unsupported Qwen deduction for removal from hover text.
+
+</details>
 
 <details>
 <summary><strong>Execution surfaces, eligibility, and logs</strong></summary>
@@ -90,36 +158,6 @@ The scores are not provider endorsements. See the repository's
 
 </details>
 <!-- MODEL-ASSESSMENT:END -->
-
-## Read or download
-
-| Edition | Read in the repository | Download the release PDF | Pages |
-|---|---|---|---:|
-| **English v1.0 · primary** | [Markdown](extended_notes_on_ai_en_v1.0.md) | [PDF](https://raw.githubusercontent.com/Vasya317/extended-notes-on-ai/main/output/pdf/extended_notes_on_ai_en_v1.0.pdf) | 268 |
-| **Russian v6 · second** | [Markdown](extended_notes_on_ai_ru_v6.md) | [PDF](https://raw.githubusercontent.com/Vasya317/extended-notes-on-ai/main/output/pdf/extended_notes_on_ai_ru_v6.pdf) | 284 |
-
-The English edition is presented first throughout the public release. Both editions share the same 60-section architecture, source registry, glossary system, and four-level term-card numbering.
-
-## What is inside
-
-- **60 technical chapters** organized into six parts.
-- **230 term cards:** 218 full definitions and 12 short cross-reference cards.
-- **137 bibliography entries** with source markers connected to a section-by-section claim registry.
-- **A practical book map** for readers who want to jump directly to Transformers, vector RAG, MCP, agents, serving, safety, or project architecture.
-- **Worked numerical examples**, including an end-to-end walkthrough grounded in the official Meta Llama 3.1 8B configuration.
-- **Engineering callouts** that separate stable foundations, implementation choices, and dated market snapshots.
-- **Two audited PDF editions** with clickable navigation, bookmarks, versioned headers and footers, and synchronized end matter.
-
-## Start by task
-
-| Goal | Recommended starting point |
-|---|---|
-| Follow one request from text to generated answer | [§1. Inference: From Request to Response](extended_notes_on_ai_en_v1.0.md?plain=1#L167), then §§8, 14, and 15 |
-| Understand a Transformer block | [§9. How a Transformer Works](extended_notes_on_ai_en_v1.0.md?plain=1#L1696), then §§10–13 and 18 |
-| Build or evaluate vector RAG | [§32. Vector RAG](extended_notes_on_ai_en_v1.0.md?plain=1#L3932), then §§34–44 |
-| Design tools, MCP, and agent loops | [§45. Tools and MCP](extended_notes_on_ai_en_v1.0.md?plain=1#L5082), then §§46 and 49–53 |
-| Reason about serving, safety, and observability | [§48. Reliability, Safety, and Control](extended_notes_on_ai_en_v1.0.md?plain=1#L5265), then §§54–56 |
-| Compare project architectures | [§60. Reference Architectures for AI Systems](extended_notes_on_ai_en_v1.0.md?plain=1#L6289) |
 
 ## Complete contents
 
@@ -223,17 +261,15 @@ Each entry opens the exact source line for the English section and provides a di
 
 ## Latest changes
 
-The August 1, 2026 release:
+The August 3, 2026 repository presentation update:
 
-- introduced the public title **Extended Notes on AI**;
-- published English edition v1.0 from the audited Russian v6 source;
-- renamed all 60 chapters for discoverability and added a task-oriented book map;
-- completed and synchronized the four-level system of 230 term cards;
-- restored and verified the full bibliography and section-to-source registry;
-- added clickable PDF navigation, versioned metadata, and a reproducible bilingual build;
-- passed automated structural validation and independent Claude Opus 5 Max release audits.
+- placed versioned reading and PDF download links near the top;
+- added an audience statement, task-based entry points, and PDF previews;
+- made the full model-assessment table collapsible while retaining all logs;
+- added checksums, issue forms, CI visibility, and open-license metadata;
+- adopted CC BY 4.0 for publication content and MIT for software.
 
-See the full [release history and change log](CHANGES.md).
+The English v1.0 and Russian v6 content artifacts were not changed. See the full [release history and change log](CHANGES.md).
 
 ## Evidence and validation
 
@@ -281,10 +317,13 @@ Use the repository's [CITATION.cff](CITATION.cff), or cite the exact edition you
 
 > Stodolsky, Vasily. *Extended Notes on AI*. English edition v1.0, 2026.
 
-## Contributing
+## Share, correct, or adapt
 
-Factual corrections, reproducible layout defects, and broken-link reports are welcome. Please read [CONTRIBUTING.md](CONTRIBUTING.md) before opening an issue or pull request.
+- **Share an exact edition:** use the [v1.0 release page](https://github.com/Vasya317/extended-notes-on-ai/releases/tag/v1.0) or its versioned assets and [SHA-256 checksums](SHA256SUMS.txt).
+- **Report a correction:** open the [structured issue chooser](https://github.com/Vasya317/extended-notes-on-ai/issues/new/choose) for a factual error, broken link, translation mismatch, or PDF defect.
+- **Create derivative material:** fork the repository, keep attribution, identify the edition used, and state your changes. CC BY 4.0 permits translation, adaptation, excerpts, and teaching materials.
+- **Contribute upstream:** read [CONTRIBUTING.md](CONTRIBUTING.md), preserve anchors and edition metadata, and run the release verifier before a pull request.
 
-## Copyright
+## License
 
-Copyright © 2026 Vasily Stodolsky. All rights reserved. Public access permits reading, evaluation, and citation; it does not grant a license to redistribute or modify substantial portions. See [LICENSE.md](LICENSE.md).
+The notes, PDFs, documentation, and original artwork are licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Software in the repository is licensed under the [MIT License](LICENSE-CODE.md). Redistribution, corrections, and derivative works are welcome under the applicable attribution terms. See [LICENSE.md](LICENSE.md) for scope and third-party exclusions.

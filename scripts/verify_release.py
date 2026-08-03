@@ -21,6 +21,7 @@ RELEASES = [
         "version_marker": "**English edition:** v1.0",
         "language": "en",
         "pages": 268,
+        "markdown_sha256": "A9FDBC80FADAC3C826966D35595CD41A9B4216864C0DE2606823EA1F6F284759",
         "bytes": 8_639_267,
         "sha256": "16CF74E0BAF117298115AC9F9891EB4965240D27C2932974C4FC8F1413398A0E",
         "links": 4_520,
@@ -33,6 +34,7 @@ RELEASES = [
         "version_marker": "**\u0412\u0435\u0440\u0441\u0438\u044f \u0438\u0437\u0434\u0430\u043d\u0438\u044f:** v6",
         "language": "ru",
         "pages": 284,
+        "markdown_sha256": "FE8428A8F6DEDE63412858F3837E58A7CBB30116FC2B9C74DE2FA4AA14BD77F5",
         "bytes": 8_929_414,
         "sha256": "08640F301EDFD6EB20C9C0C9D0A105CD30DA59D1B3244ABCBEF68691547F92CB",
         "links": 4_533,
@@ -43,6 +45,8 @@ PUBLIC_ENGLISH_FILES = [
     ROOT / "README.md",
     ROOT / "CHANGES.md",
     ROOT / "LICENSE.md",
+    ROOT / "LICENSE-CODE.md",
+    ROOT / "SHA256SUMS.txt",
     ROOT / "CONTRIBUTING.md",
     ROOT / "docs" / "AI-METHODOLOGY.md",
     ROOT / "docs" / "VALIDATION.md",
@@ -155,6 +159,7 @@ for release in RELEASES:
     source_ids = {value for value in definitions if re.fullmatch(r"src-\d+[a-z]*", value)}
     check(len(source_ids) == 137, f"{key}: 137 bibliography source anchors", str(len(source_ids)))
 
+    check(sha256(markdown) == release["markdown_sha256"], f"{key}: Markdown SHA-256", sha256(markdown))
     check(pdf.stat().st_size == release["bytes"], f"{key}: release byte count", str(pdf.stat().st_size))
     check(sha256(pdf) == release["sha256"], f"{key}: release SHA-256", sha256(pdf))
 
@@ -190,14 +195,57 @@ check(en_position >= 0 and ru_position >= 0 and en_position < ru_position, "READ
 check("CHANGES.md" in readme, "README: CHANGES link present")
 check("AI-METHODOLOGY.md" in readme, "README: AI methodology link present")
 check("Author and Responsible Editor" in readme, "README: responsible authorship stated")
+check("## Who this is for" in readme, "README: intended audience stated")
+check("## Inside the notes" in readme, "README: visual preview section present")
+check("releases/download/v1.0/extended_notes_on_ai_en_v1.0.pdf" in readme, "README: versioned English PDF link")
+check("releases/download/v1.0/extended_notes_on_ai_ru_v6.pdf" in readme, "README: versioned Russian PDF link")
+check("SHA256SUMS.txt" in readme and (ROOT / "SHA256SUMS.txt").is_file(), "README: release checksums linked")
+for preview_name in (
+    "preview-transformer.png",
+    "preview-numerical-walkthrough.png",
+    "preview-vector-rag.png",
+):
+    check(
+        f"assets/{preview_name}" in readme and (ROOT / "assets" / preview_name).is_file(),
+        f"README: preview asset present: {preview_name}",
+    )
+check((ROOT / "LICENSE.md").is_file(), "repository: content license present")
+check((ROOT / "LICENSE-CODE.md").is_file(), "repository: code license present")
+check("CC BY 4.0" in (ROOT / "LICENSE.md").read_text(encoding="utf-8"), "repository: CC BY 4.0 scope stated")
+check("MIT License" in (ROOT / "LICENSE-CODE.md").read_text(encoding="utf-8"), "repository: MIT terms stated")
+check("license: CC-BY-4.0" in (ROOT / "CITATION.cff").read_text(encoding="utf-8"), "citation: content license declared")
+check("## Share, correct, or adapt" in readme, "README: reuse and correction routes stated")
+issue_forms = [
+    "factual-correction.yml",
+    "broken-link.yml",
+    "translation-issue.yml",
+    "pdf-defect.yml",
+    "config.yml",
+]
+check(
+    all((ROOT / ".github" / "ISSUE_TEMPLATE" / name).is_file() for name in issue_forms),
+    "repository: structured issue forms present",
+)
+checksum_expected = [
+    f"{RELEASES[0]['markdown_sha256'].lower()}  extended_notes_on_ai_en_v1.0.md",
+    f"{RELEASES[1]['markdown_sha256'].lower()}  extended_notes_on_ai_ru_v6.md",
+    f"{RELEASES[0]['sha256'].lower()}  output/pdf/extended_notes_on_ai_en_v1.0.pdf",
+    f"{RELEASES[1]['sha256'].lower()}  output/pdf/extended_notes_on_ai_ru_v6.pdf",
+]
+checksum_path = ROOT / "SHA256SUMS.txt"
+check(
+    checksum_path.is_file()
+    and checksum_path.read_text(encoding="utf-8").splitlines() == checksum_expected,
+    "repository: checksum manifest matches official artifacts",
+)
 
 assessment_start = "<!-- MODEL-ASSESSMENT:START -->"
 assessment_end = "<!-- MODEL-ASSESSMENT:END -->"
 check(readme.count(assessment_start) == 1, "README: one assessment start marker")
 check(readme.count(assessment_end) == 1, "README: one assessment end marker")
 check(
-    readme.find(assessment_start) < readme.find("## Read or download"),
-    "README: assessment precedes read and download links",
+    readme.find("## Read or download") < readme.find(assessment_start),
+    "README: read and download links precede assessment",
 )
 assessment_lines = readme[
     readme.index(assessment_start) : readme.index(assessment_end)
@@ -233,6 +281,8 @@ if table_start >= 0 and table_end >= table_start:
     )
 check("\ufffd" not in readme, "README: replacement characters absent")
 check("Weighted consensus: 8.93/10" in readme, "README: final consensus displayed")
+check("## Reproducible multi-model review" in readme, "README: reproducible review heading")
+check("Open the complete score table and deduction summaries" in readme, "README: assessment table is collapsible")
 check("DeepSeek V4-Pro is N/A, not a low score" in readme, "README: DeepSeek N/A disclosed")
 check("Vasily Stodolsky designed the project" in readme, "README: evaluation authorship disclosed")
 

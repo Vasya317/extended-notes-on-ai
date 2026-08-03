@@ -2,6 +2,16 @@
 
 The repository publishes the English edition first and the Russian edition second. Dates below describe the shared editorial lineage; edition numbers remain explicit.
 
+## August 3, 2026: repository presentation and open licensing
+
+- Moved versioned reading and PDF download links directly below the cover.
+- Added a clear audience statement, task-based entry points, and three faithful PDF previews.
+- Kept the reproducible multi-model result visible while placing the full score table in a collapsible section.
+- Added release checksums, CI and license badges, and structured issue forms.
+- Licensed the notes, PDFs, documentation, and original artwork under CC BY 4.0.
+- Licensed scripts, tests, workflows, and supporting code under the MIT License.
+- Left the English v1.0 and Russian v6 content artifacts unchanged.
+
 ## August 1, 2026 — English v1.0 and Russian v6 public release
 
 ### Release identity
