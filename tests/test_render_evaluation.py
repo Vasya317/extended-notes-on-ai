@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import importlib.util
+import re
 import unittest
 from pathlib import Path
 
@@ -55,6 +56,35 @@ class RenderEvaluationTests(unittest.TestCase):
             if line.startswith("| Effective consensus share |")
         )
         self.assertTrue(all(line.count("|") == 7 for line in lines[start : end + 1]))
+
+    def test_scores_below_ten_are_links_with_hover_titles(self) -> None:
+        aggregate = render_evaluation.read_json(
+            ROOT / "evaluations" / "en-v1.0" / "AGGREGATE.json"
+        )
+        results = render_evaluation.load_results(aggregate["model_order"])
+        expected = sum(
+            1
+            for result in results.values()
+            for item in result["criteria"]
+            if float(item["score"]) < 10
+        )
+        pattern = re.compile(
+            r'\[(\d+(?:\.\d+)?)\]\('
+            r'(evaluations/en-v1\.0/runs/[^/]+/document/normalized\.json) '
+            r'"([^"]+)"\)'
+        )
+        links = pattern.findall(self.block)
+
+        self.assertEqual(len(links), expected)
+        self.assertTrue(all(float(score) < 10 for score, _, _ in links))
+        self.assertTrue(all(title.strip() for _, _, title in links))
+        self.assertTrue(all((ROOT / target).is_file() for _, target, _ in links))
+        self.assertNotRegex(
+            self.block,
+            r'\[10(?:\.0+)?\]\([^)]*normalized\.json',
+        )
+        self.assertNotIn("<abbr", self.block)
+        self.assertIn("Scores below 10 are links", self.block)
 
     def test_disclosure_and_public_text_are_clean(self) -> None:
         self.assertIn("Vasily Stodolsky designed the project", self.block)
