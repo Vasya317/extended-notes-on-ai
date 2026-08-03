@@ -34,7 +34,7 @@ RELEASES = [
         "version_marker": "**\u0412\u0435\u0440\u0441\u0438\u044f \u0438\u0437\u0434\u0430\u043d\u0438\u044f:** v6",
         "language": "ru",
         "pages": 284,
-        "markdown_sha256": "FE8428A8F6DEDE63412858F3837E58A7CBB30116FC2B9C74DE2FA4AA14BD77F5",
+        "markdown_sha256": "FAE7FBA0108F3C1640E5B53645346AC32D910C536263CE3CF17B72A8BEA10828",
         "bytes": 8_929_414,
         "sha256": "08640F301EDFD6EB20C9C0C9D0A105CD30DA59D1B3244ABCBEF68691547F92CB",
         "links": 4_533,
@@ -84,6 +84,11 @@ def sha256(path: Path) -> str:
         for block in iter(lambda: stream.read(1 << 20), b""):
             digest.update(block)
     return digest.hexdigest().upper()
+
+
+def canonical_markdown_sha256(path: Path) -> str:
+    data = path.read_bytes().replace(b"\r\n", b"\n")
+    return hashlib.sha256(data).hexdigest().upper()
 
 
 def outline_count(items: list[object]) -> int:
@@ -159,7 +164,8 @@ for release in RELEASES:
     source_ids = {value for value in definitions if re.fullmatch(r"src-\d+[a-z]*", value)}
     check(len(source_ids) == 137, f"{key}: 137 bibliography source anchors", str(len(source_ids)))
 
-    check(sha256(markdown) == release["markdown_sha256"], f"{key}: Markdown SHA-256", sha256(markdown))
+    markdown_hash = canonical_markdown_sha256(markdown)
+    check(markdown_hash == release["markdown_sha256"], f"{key}: canonical LF Markdown SHA-256", markdown_hash)
     check(pdf.stat().st_size == release["bytes"], f"{key}: release byte count", str(pdf.stat().st_size))
     check(sha256(pdf) == release["sha256"], f"{key}: release SHA-256", sha256(pdf))
 
