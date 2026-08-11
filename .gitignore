@@ -1,6 +1,7 @@
 # Public release allowlist
 *
 !/.gitignore
+!/.mailmap
 !/README.md
 !/CHANGES.md
 !/LICENSE.md

@@ -3,6 +3,7 @@ from __future__ import annotations
 import hashlib
 import json
 import re
+import subprocess
 import sys
 from pathlib import Path
 
@@ -67,6 +68,10 @@ PUBLIC_ENGLISH_FILES = [
 failures: list[str] = []
 passes: list[str] = []
 
+CANONICAL_OWNER_EMAIL = "37618262+Vasya317@users.noreply.github.com"
+OWNER_AUTHOR_NAMES = {"vasily", "vasily stodolsky", "vasya317"}
+FORBIDDEN_GIT_IDENTITIES = {"vasya713", "vstodolsky@nes.ru"}
+
 
 def check(condition: bool, label: str, detail: str = "") -> None:
     if condition:
@@ -76,6 +81,81 @@ def check(condition: bool, label: str, detail: str = "") -> None:
         message = f"{label}: {detail}" if detail else label
         failures.append(message)
         print(f"[FAIL] {message}")
+
+
+def verify_git_identity() -> None:
+    result = subprocess.run(
+        [
+            "git",
+            "log",
+            "HEAD",
+            "--format=%H%x1f%an%x1f%ae%x1f%B%x1e",
+        ],
+        cwd=ROOT,
+        check=False,
+        capture_output=True,
+        text=True,
+        encoding="utf-8",
+        errors="replace",
+    )
+    check(
+        result.returncode == 0,
+        "repository: Git history is readable",
+        result.stderr.strip(),
+    )
+    if result.returncode != 0:
+        return
+
+    violations: list[str] = []
+    record_count = 0
+    for raw_record in result.stdout.split("\x1e"):
+        record = raw_record.strip("\r\n")
+        if not record:
+            continue
+        fields = record.split("\x1f", 3)
+        if len(fields) != 4:
+            violations.append("unparseable Git log record")
+            continue
+        commit, author_name, author_email, message = fields
+        record_count += 1
+        searchable = "\n".join((author_name, author_email, message)).casefold()
+        matched = sorted(
+            identity for identity in FORBIDDEN_GIT_IDENTITIES if identity in searchable
+        )
+        if matched:
+            violations.append(f"{commit[:12]} contains {', '.join(matched)}")
+        if (
+            author_name.casefold() in OWNER_AUTHOR_NAMES
+            and author_email.casefold() != CANONICAL_OWNER_EMAIL.casefold()
+        ):
+            violations.append(
+                f"{commit[:12]} maps owner name {author_name!r} to {author_email!r}"
+            )
+
+    check(record_count > 0, "repository: Git identity guard inspected commits", str(record_count))
+    check(
+        not violations,
+        "repository: forbidden Git identities are absent",
+        "; ".join(violations),
+    )
+
+    mailmap = ROOT / ".mailmap"
+    expected_mapping = (
+        "Vasily Stodolsky "
+        f"<{CANONICAL_OWNER_EMAIL}> <vstodolsky@nes.ru>"
+    )
+    check(mailmap.is_file(), "repository: .mailmap exists", str(mailmap))
+    if mailmap.is_file():
+        entries = {
+            line.strip()
+            for line in mailmap.read_text(encoding="utf-8").splitlines()
+            if line.strip() and not line.lstrip().startswith("#")
+        }
+        check(
+            expected_mapping in entries,
+            "repository: legacy owner email maps to Vasya317 identity",
+            repr(sorted(entries)),
+        )
 
 
 def sha256(path: Path) -> str:
@@ -113,6 +193,9 @@ def link_stats(reader: PdfReader) -> tuple[int, int]:
                 if annotation.get("/Dest") is None and annotation.get("/A") is None:
                     malformed += 1
     return total, malformed
+
+
+verify_git_identity()
 
 
 for release in RELEASES:
